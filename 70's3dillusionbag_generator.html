@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>70s Theme 3D Illusion Bag Mockup Generator</title>
+  <style>
+    :root {
+      --bg1: #2b1b17;
+      --bg2: #4f2f22;
+      --panel: rgba(255,255,255,0.08);
+      --stroke: rgba(255,255,255,0.16);
+      --text: #fff8f0;
+      --muted: #f0d8c2;
+      --accent: #ff9f6e;
+      --accent2: #ffd166;
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,190,110,.16), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,120,80,.15), transparent 28%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1400px, 96%);
+      margin: 24px auto 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(255,209,102,.18), transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(255,159,110,.14), transparent 18%),
+        radial-gradient(circle at 60% 85%, rgba(255,255,255,.06), transparent 22%);
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 900px;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,.09);
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: .88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--accent2);
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      font-size: .88rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: #ffd9b4;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: .9rem;
+      color: #ffe5cf;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.18);
+      background: white;
+      color: black;
+      border-radius: 12px;
+      padding: 12px;
+      outline: none;
+      font: inherit;
+    }
+
+    select option {
+      color: black;
+      background: white;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #8a6a56;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    .primary { background: linear-gradient(135deg, var(--accent), #ff6b6b); color: white; }
+    .secondary { background: rgba(255,255,255,.12); color: white; border: 1px solid var(--stroke); }
+    .gold { background: linear-gradient(135deg, #ffd166, #ffb347); color: #3b2416; }
+
+    .output-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .outbox {
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .outbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .outbox h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffe4b5;
+    }
+
+    .mini {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: .87rem;
+      background: rgba(255,255,255,.10);
+      color: white;
+      border: 1px solid var(--stroke);
+    }
+
+    .out {
+      white-space: pre-wrap;
+      line-height: 1.65;
+      color: #fff7ef;
+      font-size: .96rem;
+      min-height: 120px;
+    }
+
+    .tips ul {
+      margin: 10px 0 0 18px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: #f2d8c6;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .controls { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>70s Theme 3D Illusion Bag Mockup Generator</h1>
+      <p class="subtitle">
+        Build scroll-stopping prompt outputs for a retro-inspired illusion pouch or tote mockup with 70s characters, groovy quotes, zipper opening illusion, mockup styling, and ready-to-sell marketing extras.
+      </p>
+      <div class="badge-row">
+        <div class="badge">3D Illusion Bag Focus</div>
+        <div class="badge">70s Characters + Quotes</div>
+        <div class="badge">Prompt + Caption + Listing Copy</div>
+        <div class="badge">Single-File HTML</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Generator Controls</h2>
+
+        <div class="section-title">Preset + Product</div>
+        <div class="controls">
+          <div class="field"><label for="preset">Preset</label><select id="preset"></select></div>
+          <div class="field"><label for="bagType">Bag Type</label><select id="bagType"></select></div>
+          <div class="field"><label for="mockupView">Mockup View</label><select id="mockupView"></select></div>
+          <div class="field"><label for="openingStyle">Zipper Opening Style</label><select id="openingStyle"></select></div>
+          <div class="field"><label for="material">Material</label><select id="material"></select></div>
+          <div class="field"><label for="hardware">Hardware Finish</label><select id="hardware"></select></div>
+        </div>
+
+        <div class="section-title">70s Character Styling</div>
+        <div class="controls">
+          <div class="field"><label for="characterType">Character Type</label><select id="characterType"></select></div>
+          <div class="field"><label for="genderStyle">Gender Styling</label><select id="genderStyle"></select></div>
+          <div class="field"><label for="skinTone">Skin Tone</label><select id="skinTone"></select></div>
+          <div class="field"><label for="ethnicity">Ethnicity</label><select id="ethnicity"></select></div>
+          <div class="field"><label for="hairStyle">Hair Style</label><select id="hairStyle"></select></div>
+          <div class="field"><label for="outfitStyle">Outfit Style</label><select id="outfitStyle"></select></div>
+          <div class="field"><label for="pose">Pose / Expression</label><select id="pose"></select></div>
+          <div class="field"><label for="illustrationStyle">Illustration Style</label><select id="illustrationStyle"></select></div>
+        </div>
+
+        <div class="section-title">Quote + Typography</div>
+        <div class="controls">
+          <div class="field"><label for="quotePreset">Main Quote Options</label><select id="quotePreset"></select></div>
+          <div class="field"><label for="quoteText">Main Quote Custom Text</label><input id="quoteText" placeholder="Example: Stay Groovy Mama" /></div>
+          <div class="field"><label for="subQuote">Sub Quote</label><input id="subQuote" placeholder="Example: Peace, Love & Lip Gloss" /></div>
+          <div class="field"><label for="fontStyle">Font Style</label><select id="fontStyle"></select></div>
+          <div class="field"><label for="textPlacement">Text Placement</label><select id="textPlacement"></select></div>
+          <div class="field"><label for="textEffect">Text Effect</label><select id="textEffect"></select></div>
+          <div class="field"><label for="palette">Color Palette</label><select id="palette"></select></div>
+        </div>
+
+        <div class="section-title">Mockup Design Details</div>
+        <div class="controls">
+          <div class="field"><label for="baseColor">Bag Base Color</label><select id="baseColor"></select></div>
+          <div class="field"><label for="patternOverlay">Pattern Overlay</label><select id="patternOverlay"></select></div>
+          <div class="field"><label for="extraElements">Extra Elements</label><select id="extraElements"></select></div>
+          <div class="field"><label for="backgroundStyle">Background Style</label><select id="backgroundStyle"></select></div>
+          <div class="field"><label for="lighting">Lighting</label><select id="lighting"></select></div>
+          <div class="field"><label for="shadowStyle">Shadow Style</label><select id="shadowStyle"></select></div>
+        </div>
+
+        <div class="section-title">Music + Jingle Controls</div>
+        <div class="controls">
+          <div class="field"><label for="songStyle">Song Style / Genre</label><select id="songStyle"></select></div>
+          <div class="field"><label for="songDuration">Song Duration</label><select id="songDuration"></select></div>
+          <div class="field"><label for="songMood">Song Mood</label><select id="songMood"></select></div>
+          <div class="field"><label for="vocalStyle">Vocal Style</label><select id="vocalStyle"></select></div>
+          <div class="field"><label for="weirdness">Weirdness %</label><select id="weirdness"></select></div>
+          <div class="field"><label for="styleInfluence">Style Influence %</label><select id="styleInfluence"></select></div>
+          <div class="field"><label for="audioInfluence">Audio Influence %</label><select id="audioInfluence"></select></div>
+          <div class="field"><label for="songHook">Song Hook / Title</label><input id="songHook" placeholder="Example: Groove in My Bag" /></div>
+        </div>
+
+        <div class="section-title">Custom Direction</div>
+        <div class="controls">
+          <div class="field full"><label for="customDetails">Custom Details</label><textarea id="customDetails" placeholder="Add custom sayings, target customer, niche, event, design directions, interior instructions, zipper requirements, or anything extra..."></textarea></div>
+        </div>
+
+        <div class="toolbar">
+          <button class="primary" id="generateBtn">Generate</button>
+          <button class="gold" id="surpriseBtn">Surprise Me</button>
+          <button class="secondary" id="clearBtn">Clear All</button>
+        </div>
+
+        <div class="footer-note">
+          Tip: this version is built around strong prompt output instead of overly complex app logic, so it stays stable, easy to sell, and easy to customize later.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Generated Outputs</h2>
+        <div class="output-grid">
+          <div class="outbox"><div class="outbox-head"><h3>Main Image Prompt</h3><button class="mini" data-copy="mainOutput">Copy</button></div><div class="out" id="mainOutput"></div></div>
+          <div class="outbox"><div class="outbox-head"><h3>Short Video Prompt</h3><button class="mini" data-copy="videoOutput">Copy</button></div><div class="out" id="videoOutput"></div></div>
+          <div class="outbox"><div class="outbox-head"><h3>Product Listing Description</h3><button class="mini" data-copy="listingOutput">Copy</button></div><div class="out" id="listingOutput"></div></div>
+          <div class="outbox"><div class="outbox-head"><h3>Social Caption + Hashtags</h3><button class="mini" data-copy="captionOutput">Copy</button></div><div class="out" id="captionOutput"></div></div>
+          <div class="outbox"><div class="outbox-head"><h3>Suno Prompt</h3><button class="mini" data-copy="sunoOutput">Copy</button></div><div class="out" id="sunoOutput"></div></div>
+          <div class="outbox"><div class="outbox-head"><h3>Suno Lyrics</h3><button class="mini" data-copy="lyricsOutput">Copy</button></div><div class="out" id="lyricsOutput"></div></div>
+          <div class="outbox tips">
+            <div class="outbox-head"><h3>What Makes This Generator Strong</h3></div>
+            <ul>
+              <li>Built around a clear niche: 70s retro characters + quote bags + 3D illusion opening.</li>
+              <li>Gives multiple usable outputs, not just one image prompt.</li>
+              <li>Easy to rebrand for moms, boutiques, pop-up shops, gifts, or event merch.</li>
+              <li>Preset system makes it feel premium without making the code fragile.</li>
+              <li>Simple enough to paste into hosting tools and edit later.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      preset: ['Soul Train Babe', 'Disco Mama', 'Flower Power Queen', 'Funky Boutique', 'Groovy Auntie', 'Peace Love Glam', 'Retro Black Girl Magic', 'Roller Rink Cutie', 'Sunset Soul Sis', 'Vintage Diva Energy'],
+      bagType: ['Cosmetic Pouch', 'Makeup Bag', 'Travel Pouch', 'Zip Wristlet', 'Flat Zipper Pouch', 'Mini Accessory Bag', 'Canvas Toiletry Bag', 'Statement Clutch', 'Hobo Bag', 'Shoulder Bag', 'Crossbody Bag', 'Tote Bag', 'Mini Handbag', 'Bucket Bag', 'Satchel Bag', 'Slouchy Bag', 'Top Handle Bag', 'Everyday Carry Bag', 'Oversized Tote'],
+      mockupView: ['Centered Front View', 'Slight Angled Front View', 'Flat Lay Mockup', 'Studio Shelf Mockup', 'Luxury Ecommerce Front View'],
+      openingStyle: ['Wide Open Illusion', 'Clean Cut-Out Opening', 'Deep Interior Reveal', 'Smooth Curved Zipper Opening', 'Noticeably Parted Zipper'],
+      material: ['Canvas', 'Cotton Canvas', 'Textured Linen', 'Soft Matte Fabric', 'Premium Structured Fabric', 'Washed Canvas'],
+      hardware: ['Rose Gold', 'Gold', 'Brass', 'Polished Silver', 'Bronze'],
+      characterType: ['70s Beauty Muse', 'Afro Disco Queen', 'Boutique Soul Girl', 'Flower Child', 'Funky Fashion Mama', 'Retro Glam Diva', 'Roller Rink Honey', 'Vintage Black Girl Icon', 'Trendy It Girl', 'Gen Z Retro Babe', 'Soft Glam Influencer', 'Cool Girl Aesthetic'],
+      genderStyle: ['Feminine', 'Soft Femme', 'Bold Femme', 'Neutral Retro'],
+      skinTone: ['Deep Ebony', 'Golden Brown', 'Mahogany', 'Rich Cocoa', 'Soft Bronze', 'Warm Brown'],
+      ethnicity: ['African American', 'Black', 'Latina', 'Mixed', 'None'],
+      hairStyle: ['Afro Puff', 'Big Round Afro', 'Feathered Waves', 'Head Wrap Style', 'Long Pressed Hair', 'Pinned Curls', 'Roller Set Curls', 'Side Part Volume'],
+      outfitStyle: ['Bell Bottom Glam', 'Boho Fringe', 'Disco Jumpsuit', 'Fitted Turtleneck + Hoops', 'Funky Boutique Chic', 'Patterned Maxi Dress', 'Retro Blazer Look', 'Studio 54 Sparkle'],
+      pose: ['Confident Smile', 'Fashion Pose', 'Hand on Hip', 'Playful Wink', 'Side Glance', 'Soft Smile'],
+      illustrationStyle: ['Clean Vector Illustration', 'Glossy Retro Cartoon', 'High Detail Graphic Illustration', 'Retro Pop Art', 'Stylized Boutique Artwork', 'Bratz Style Cartoon', 'Modern Beauty Editorial', 'Soft Glam Digital Art', 'Trendy Sticker Style'],
+      fontStyle: ['Bubble Retro', 'Chunky Serif', 'Curvy Psychedelic', 'Funky Script', 'Tall Vintage Sans'],
+      textPlacement: ['Centered Large Front', 'Top Center', 'Middle Stack', 'Character Above Quote', 'Quote Above Character'],
+      textEffect: ['Glossy Shine', 'Layered Varsity', 'Minimal Clean', 'Puffy Retro', 'Soft Shadow', 'Vintage Print Texture'],
+      palette: ['Avocado Gold Rust', 'Brown Orange Cream', 'Disco Sunset', 'Earthy Retro', 'Hot Pink Mustard', 'Soul Train Rainbow', 'Terracotta Honey', 'Vintage Peach Cocoa', 'Pink Gloss Babe', 'Soft Girl Pastels', 'Trendy Neon Pop', 'Y2K Glow Mix'],
+      baseColor: ['Burnt Orange', 'Chocolate Brown', 'Cream', 'Dusty Peach', 'Golden Mustard', 'Olive', 'Soft Pink', 'Warm Beige'],
+      patternOverlay: ['Checkerboard Accent', 'Daisies', 'Funky Swirls', 'Mini Hearts', 'Peace Signs', 'Retro Flowers', 'Sparkle Dust', 'Stars and Smiles', 'Sunbursts'],
+      extraElements: ['Butterflies', 'Daisies', 'Disco Balls', 'Groovy Frames', 'Hoops and Sparkles', 'Mini Rainbows', 'Peace Signs', 'Stars', 'Vinyl Records', 'Lip Gloss', 'Sparkle Hearts', 'Cute Stickers', 'Glow Effects'],
+      backgroundStyle: ['Studio White Sweep', 'Soft Retro Gradient', 'Warm Boutique Shelf', 'Cream Editorial Backdrop', 'Retro Wallpaper Scene'],
+      lighting: ['Bright Ecommerce Soft Light', 'Clean Studio Light', 'Gentle Boutique Glow', 'Soft Editorial Lighting'],
+      shadowStyle: ['Clean Soft Shadow', 'Depth Shadow', 'Minimal Ground Shadow', 'Subtle Realistic Shadow'],
+      songStyle: ['70s Disco', 'Afrobeat Pop', 'Bubblegum Pop', 'City Pop', 'Dance Pop', 'Disco Funk', 'Dream Pop', 'Feminine Pop Rap', 'Funk Soul', 'Girl Group Pop', 'Gospel Pop', 'Groovy House', 'Neo Soul', 'Pop Soul', 'Retro R&B', 'Retro Synth Pop', 'Roller Rink Jam', 'Soft Glam Pop', 'Soulful Dance', 'Upbeat Inspirational Pop'],
+      songDuration: ['30 Seconds', '1 Minute'],
+      songMood: ['Bold', 'Cute', 'Empowering', 'Feel Good', 'Flirty', 'Glossy', 'Groovy', 'Playful', 'Retro Chic', 'Uplifting'],
+      vocalStyle: ['Bright Female Lead', 'Confident Female Lead', 'Cute Girly Vocal', 'Dreamy Female Vocal', 'Group Chant Hook', 'Soulful Female Vocal', 'Spoken Word Intro', 'Sweet Pop Vocal'],
+      weirdness: ['0%', '10%', '20%', '30%', '40%', '50%', '60%', '70%'],
+      styleInfluence: ['20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%'],
+      audioInfluence: ['0%', '10%', '20%', '30%', '40%', '50%', '60%'],
+      quotePreset: ['None', '70s Baby', 'Black Girl Groovy', 'Bloom Baby Bloom', 'Cute With Soul', 'Disco Mama Era', 'Funky Fresh Energy', 'Glow Baby Glow', 'Groove In Style', 'Groovy All Day', 'Groovy Auntie Vibes', 'Peace Love Glam', 'Retro And Ready', 'Shine Baby Shine', 'Soul Sister Energy', 'Stay Groovy', 'Too Funky To Fold', 'Vintage Diva Energy']
+    };
+
+    const presetMaps = {
+      'Soul Train Babe': { bagType: 'Cosmetic Pouch', characterType: 'Vintage Black Girl Icon', hairStyle: 'Big Round Afro', palette: 'Soul Train Rainbow', patternOverlay: 'Sunbursts', extraElements: 'Vinyl Records', quotePreset: 'Stay Groovy', quoteText: '', subQuote: 'Soul all day', baseColor: 'Cream' },
+      'Disco Mama': { bagType: 'Makeup Bag', characterType: 'Afro Disco Queen', outfitStyle: 'Studio 54 Sparkle', palette: 'Disco Sunset', patternOverlay: 'Sparkle Dust', extraElements: 'Disco Balls', quotePreset: 'Disco Mama Era', quoteText: '', subQuote: 'Shine, baby, shine', baseColor: 'Soft Pink' },
+      'Flower Power Queen': { bagType: 'Travel Pouch', characterType: 'Flower Child', hairStyle: 'Pinned Curls', palette: 'Terracotta Honey', patternOverlay: 'Retro Flowers', extraElements: 'Daisies', quotePreset: 'Bloom Baby Bloom', quoteText: '', subQuote: 'Soft soul energy', baseColor: 'Warm Beige' },
+      'Funky Boutique': { bagType: 'Zip Wristlet', characterType: 'Boutique Soul Girl', fontStyle: 'Chunky Serif', palette: 'Hot Pink Mustard', patternOverlay: 'Checkerboard Accent', extraElements: 'Groovy Frames', quotePreset: 'Too Funky To Fold', quoteText: '', subQuote: 'Boutique babe vibes', baseColor: 'Golden Mustard' },
+      'Groovy Auntie': { bagType: 'Canvas Toiletry Bag', characterType: 'Funky Fashion Mama', outfitStyle: 'Retro Blazer Look', palette: 'Brown Orange Cream', patternOverlay: 'Mini Hearts', extraElements: 'Stars', quotePreset: 'Groovy Auntie Vibes', quoteText: '', subQuote: 'Pretty, loud, loved', baseColor: 'Chocolate Brown' },
+      'Peace Love Glam': { bagType: 'Statement Clutch', characterType: 'Retro Glam Diva', palette: 'Vintage Peach Cocoa', patternOverlay: 'Peace Signs', extraElements: 'Butterflies', quotePreset: 'Peace Love Glam', quoteText: '', subQuote: 'Soft glam soul', baseColor: 'Dusty Peach' },
+      'Retro Black Girl Magic': { bagType: 'Flat Zipper Pouch', characterType: 'Vintage Black Girl Icon', ethnicity: 'African American', palette: 'Avocado Gold Rust', patternOverlay: 'Funky Swirls', extraElements: 'Hoops and Sparkles', quotePreset: 'Black Girl Groovy', quoteText: '', subQuote: 'Magic in every era', baseColor: 'Olive' },
+      'Roller Rink Cutie': { bagType: 'Mini Accessory Bag', characterType: 'Roller Rink Honey', palette: 'Hot Pink Mustard', patternOverlay: 'Stars and Smiles', extraElements: 'Mini Rainbows', quotePreset: 'Groove In Style', quoteText: '', subQuote: 'Retro fun forever', baseColor: 'Soft Pink' },
+      'Sunset Soul Sis': { bagType: 'Travel Pouch', characterType: '70s Beauty Muse', palette: 'Disco Sunset', patternOverlay: 'Sunbursts', extraElements: 'Peace Signs', quotePreset: 'Soul Sister Energy', quoteText: '', subQuote: 'Warm glow energy', baseColor: 'Burnt Orange' },
+      'Vintage Diva Energy': { bagType: 'Cosmetic Pouch', characterType: 'Retro Glam Diva', palette: 'Earthy Retro', patternOverlay: 'Funky Swirls', extraElements: 'Butterflies', quotePreset: 'Vintage Diva Energy', quoteText: '', subQuote: 'Classy with soul', baseColor: 'Cream' }
+    };
+
+    const ids = ['preset', 'bagType', 'mockupView', 'openingStyle', 'material', 'hardware', 'characterType', 'genderStyle', 'skinTone', 'ethnicity', 'hairStyle', 'outfitStyle', 'pose', 'illustrationStyle', 'quotePreset', 'quoteText', 'subQuote', 'fontStyle', 'textPlacement', 'textEffect', 'palette', 'baseColor', 'patternOverlay', 'extraElements', 'backgroundStyle', 'lighting', 'shadowStyle', 'songStyle', 'songDuration', 'songMood', 'vocalStyle', 'weirdness', 'styleInfluence', 'audioInfluence', 'songHook', 'customDetails'];
+
+    const $ = (id) => document.getElementById(id);
+
+    function fillSelect(id, arr) {
+      const el = $(id);
+      if (!el || !Array.isArray(arr)) return;
+      el.innerHTML = arr.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function safeLower(value) {
+      return String(value || '').toLowerCase();
+    }
+
+    function line(parts) {
+      return parts.filter(Boolean).join(', ');
+    }
+
+    function getValues() {
+      const out = {};
+      ids.forEach((id) => {
+        const el = $(id);
+        out[id] = el ? el.value.trim() : '';
+      });
+      return out;
+    }
+
+    function applyPreset(name) {
+      const preset = presetMaps[name];
+      if (!preset) return;
+      Object.entries(preset).forEach(([key, val]) => {
+        const el = $(key);
+        if (el) el.value = val;
+      });
+      generate();
+    }
+
+    function getMainQuote(v) {
+      const customQuote = String(v.quoteText || '').trim();
+      const presetQuote = String(v.quotePreset || '').trim();
+      return customQuote || (presetQuote && presetQuote !== 'None' ? presetQuote : '') || 'Stay Groovy';
+    }
+
+    function buildMainPrompt(v) {
+      const characterLine = safeLower(line([v.illustrationStyle, v.characterType, v.genderStyle, v.ethnicity !== 'None' ? v.ethnicity : '', v.skinTone, v.hairStyle, v.outfitStyle, v.pose]));
+      const typographyLine = safeLower(line([v.fontStyle, v.textEffect, v.textPlacement]));
+      const extraDirection = v.customDetails ? ` Additional direction: ${v.customDetails}` : '';
+
+      return `Create a high-quality product mockup of a ${safeLower(v.bagType)} designed as a realistic 3D illusion bag. The bag should have a structured soft-sided shape, visible zipper closure, realistic stitching, clean seams, subtle fabric depth, and polished ecommerce product-photo styling. Material should look like ${safeLower(v.material)}. Main bag color should be ${safeLower(v.baseColor)} with ${safeLower(v.hardware)} zipper hardware.\n\nFront design direction: feature a ${characterLine} in a young, trendy, social-media-ready 70s remix style. The character should feel modern, cute, stylish, and influencer-inspired while still keeping retro elements.\n\nInclude a bold, viral-style quote that reads "${getMainQuote(v)}"${v.subQuote ? ` and smaller supporting text that reads "${v.subQuote}"` : ''}. Typography should feel trendy, eye-catching, and scroll-stopping using ${typographyLine}.\n\nApply a ${safeLower(v.palette)} color palette with ${safeLower(v.patternOverlay)} and ${safeLower(v.extraElements)} worked into the design with a cute, youthful, modern aesthetic. Add glossy, soft glam, or sticker-like finishes where appropriate.\n\nThe zipper must appear ${safeLower(v.openingStyle)}, with a strong open-bag illusion and visible interior depth. The opening should look smooth, intentional, and clean. The interior must be empty with clean lining only. Never show the bag closed or barely open.\n\nShow the bag in a ${safeLower(v.mockupView)} on a ${safeLower(v.backgroundStyle)} with ${safeLower(v.lighting)} and ${safeLower(v.shadowStyle)}. Make the final image feel trendy, youthful, feminine, viral-ready, polished, and perfect for TikTok, Etsy, and boutique product listings. No watermark, no logo, no extra unrelated props.${extraDirection}`;
+    }
+
+    function buildVideoPrompt(v) {
+      const subQuoteSentence = v.subQuote ? ` Include the supporting phrase "${v.subQuote}".` : '';
+      const extraDirection = v.customDetails ? ` Extra direction: ${v.customDetails}` : '';
+
+      return `Create a short promotional product video for a ${safeLower(v.bagType)} featuring a 70s-inspired character design and quote bag concept. Show the front of the bag first, then a close-up of the zipper area opening wide to reveal realistic empty interior depth. Emphasize the ${safeLower(v.openingStyle)} effect, ${safeLower(v.material)} texture, ${safeLower(v.hardware)} hardware, and polished boutique product styling.\n\nDesign theme: ${v.characterType}, ${v.hairStyle}, ${v.outfitStyle}, ${v.palette} palette, ${v.patternOverlay} accents, and the quote "${getMainQuote(v)}".${subQuoteSentence} Use a premium retro-girl visual mood with smooth camera motion, soft studio light, clean framing, and seller-ready energy.${extraDirection}`;
+    }
+
+    function buildListing(v) {
+      return `${getMainQuote(v)} – 70s Theme 3D Illusion ${v.bagType}\n\nBring retro beauty and boutique energy together with this stylish 70s-inspired 3D illusion bag mockup concept. This design features a ${safeLower(v.characterType)} look, groovy quote styling, and a realistic open-zip illusion that gives the bag a premium, eye-catching finish.\n\nPerfect for beauty brands, gift shops, pop-up vendors, boutique collections, retro lovers, and feminine statement accessories. Designed with ${safeLower(v.palette)} tones, ${safeLower(v.patternOverlay)} accents, and a bold vintage-inspired personality that stands out in product photos and social content.\n\nBest for: custom pouches, makeup bags, travel accessories, gift items, boutique launches, and trendy retro collections.`;
+    }
+
+    function buildCaption(v) {
+      return `${getMainQuote(v)} ✨ Retro charm, bold character art, and that wide-open illusion bag look? Yes please. This ${safeLower(v.bagType)} concept brings 70s energy, stylish quotes, and boutique-ready glam into one scroll-stopping product design.\n\n#70sStyle #RetroBag #GroovyDesign #BoutiqueStyle #MakeupBagMockup #TravelPouch #DiscoVibes #SoulTrainStyle #StatementAccessories #RetroGirlStyle`;
+    }
+
+    function buildSunoPrompt(v) {
+      const songTitle = v.songHook || getMainQuote(v) || 'Groove in My Bag';
+      const subQuoteSentence = v.subQuote ? ` Include the supporting phrase "${v.subQuote}" in the chorus or post-chorus.` : '';
+      const extraDirection = v.customDetails ? ` Extra direction: ${v.customDetails}` : '';
+
+      return `Create a ${safeLower(v.songDuration)} Suno song for a trendy 70s-inspired 3D illusion bag brand moment. Genre/style: ${v.songStyle}. Mood: ${v.songMood}. Vocal style: ${v.vocalStyle}. The song should feel catchy, feminine, stylish, youthful, and instantly memorable with a strong hook built around the title "${songTitle}" and the quote "${getMainQuote(v)}".${subQuoteSentence}\n\nUse a polished commercial feel suitable for TikTok, boutique promo videos, product reveals, and fun ecommerce branding. Suggested settings: Weirdness ${v.weirdness}, Style Influence ${v.styleInfluence}, Audio Influence ${v.audioInfluence}. Keep the energy aligned with ${v.palette} colors, ${v.characterType} styling, and a retro-meets-modern glam aesthetic.${extraDirection}`;
+    }
+
+    function buildLyrics(v) {
+      const songTitle = v.songHook || getMainQuote(v) || 'Groove in My Bag';
+      const chorusTag = getMainQuote(v);
+      const optionalSubQuote = v.subQuote ? `${v.subQuote}\n` : '';
+
+      const shortVersion = `${songTitle}\n\n[Intro]\nHey, hey\nGroovy all day\n\n[Hook]\n${chorusTag}, swing my style\nCute little bag and a retro smile\nZip it open, let it shine\nThis whole look is one of a kind\n\n[Outro]\nGroove in my bag\nYeah, that’s my vibe`;
+
+      const longVersion = `${songTitle}\n\n[Intro]\nOoh yeah\nRetro glow, let’s go\n\n[Verse 1]\nWalk in cute with the sunshine flair\nSoft glam shine and the flowers in my hair\nGot that young fresh mood with a vintage twist\nWhen I step out like this, nobody can resist\n\n[Pre-Chorus]\nLittle sparkle, little soul\nServing looks and stealing the show\n\n[Chorus]\n${chorusTag}, let it ride\nPretty little statement with a whole lot of pride\nZip it open, show that shine\nThis bag, this mood, this moment is mine\n${optionalSubQuote}\n[Verse 2]\nFrom the mirror to the street, it’s a whole vibe now\nBoutique energy, baby, teach them how\nRetro but trendy, sweet but bold\nNew school glow with a heart of gold\n\n[Bridge]\nHey DJ, let the groove drop low\nGlossy girl magic in a photo\nSpin around, let the whole world see\nThis is my era, this is me\n\n[Chorus]\n${chorusTag}, let it ride\nPretty little statement with a whole lot of pride\nZip it open, show that shine\nThis bag, this mood, this moment is mine\n\n[Outro]\nGroove in my bag\nGroove in my soul\nCute, bold, retro\nThat’s how I roll`;
+
+      return v.songDuration === '1 Minute' ? longVersion : shortVersion;
+    }
+
+    function generate() {
+      const v = getValues();
+      $('mainOutput').textContent = buildMainPrompt(v);
+      $('videoOutput').textContent = buildVideoPrompt(v);
+      $('listingOutput').textContent = buildListing(v);
+      $('captionOutput').textContent = buildCaption(v);
+      $('sunoOutput').textContent = buildSunoPrompt(v);
+      $('lyricsOutput').textContent = buildLyrics(v);
+    }
+
+    function fillDefaults() {
+      fillSelect('preset', data.preset);
+      Object.keys(data).forEach((key) => {
+        if (key !== 'preset') fillSelect(key, data[key]);
+      });
+
+      $('preset').value = 'Soul Train Babe';
+      $('quotePreset').value = 'Stay Groovy';
+      $('quoteText').value = '';
+      $('mockupView').value = 'Centered Front View';
+      $('openingStyle').value = 'Wide Open Illusion';
+      $('material').value = 'Canvas';
+      $('hardware').value = 'Rose Gold';
+      $('genderStyle').value = 'Feminine';
+      $('textPlacement').value = 'Centered Large Front';
+      $('lighting').value = 'Bright Ecommerce Soft Light';
+      $('shadowStyle').value = 'Subtle Realistic Shadow';
+      $('backgroundStyle').value = 'Studio White Sweep';
+      $('songStyle').value = 'Disco Funk';
+      $('songDuration').value = '30 Seconds';
+      $('songMood').value = 'Groovy';
+      $('vocalStyle').value = 'Bright Female Lead';
+      $('weirdness').value = '20%';
+      $('styleInfluence').value = '70%';
+      $('audioInfluence').value = '20%';
+      applyPreset('Soul Train Babe');
+    }
+
+    function clearAll() {
+      fillDefaults();
+      $('quotePreset').value = 'None';
+      $('quoteText').value = '';
+      $('subQuote').value = '';
+      $('songHook').value = '';
+      $('customDetails').value = '';
+      generate();
+    }
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function surpriseMe() {
+      Object.keys(data).forEach((key) => {
+        const el = $(key);
+        if (el) el.value = randomItem(data[key]);
+      });
+
+      const quotes = [
+        ['Stay Groovy', 'Soul all day'],
+        ['Peace Love Glam', 'Cute with confidence'],
+        ['Disco Mama Era', 'Shine all night'],
+        ['Black Girl Groovy', 'Vintage magic always'],
+        ['Too Funky To Fold', 'Retro and ready'],
+        ['Soul Sister Energy', 'Soft, bold, iconic'],
+        ['Groovy Auntie Vibes', 'Pretty loud loved'],
+        ['Bloom Baby Bloom', 'Peace in style']
+      ];
+
+      const q = randomItem(quotes);
+      $('quotePreset').value = q[0];
+      $('quoteText').value = '';
+      $('subQuote').value = q[1];
+      $('customDetails').value = 'Keep the bag front clean, centered, stylish, and easy to read. Make the zipper opening clearly visible with strong depth.';
+      generate();
+    }
+
+    async function copyText(id) {
+      const el = $(id);
+      const text = el ? el.textContent : '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        console.warn('Clipboard copy failed.', error);
+      }
+    }
+
+    function runSanityChecks() {
+      console.assert(Array.isArray(data.bagType) && data.bagType.includes('Hobo Bag'), 'Expected Hobo Bag option to exist.');
+      console.assert(Array.isArray(data.characterType) && data.characterType.includes('Trendy It Girl'), 'Expected Trendy It Girl option to exist.');
+      console.assert(Array.isArray(data.quotePreset) && data.quotePreset.includes('Stay Groovy'), 'Expected quote preset to exist.');
+      console.assert(Array.isArray(data.songStyle) && data.songStyle.includes('Disco Funk'), 'Expected song styles to exist.');
+
+      const sample = {
+        bagType: 'Hobo Bag', material: 'Canvas', baseColor: 'Cream', hardware: 'Rose Gold', illustrationStyle: 'Soft Glam Digital Art', characterType: 'Trendy It Girl', genderStyle: 'Feminine', ethnicity: 'African American', skinTone: 'Golden Brown', hairStyle: 'Pinned Curls', outfitStyle: 'Studio 54 Sparkle', pose: 'Confident Smile', quotePreset: 'Stay Groovy', quoteText: '', subQuote: 'Soul all day', fontStyle: 'Bubble Retro', textEffect: 'Glossy Shine', textPlacement: 'Centered Large Front', palette: 'Pink Gloss Babe', patternOverlay: 'Sunbursts', extraElements: 'Glow Effects', openingStyle: 'Wide Open Illusion', mockupView: 'Centered Front View', backgroundStyle: 'Studio White Sweep', lighting: 'Bright Ecommerce Soft Light', shadowStyle: 'Subtle Realistic Shadow', songStyle: 'Disco Funk', songDuration: '30 Seconds', songMood: 'Groovy', vocalStyle: 'Bright Female Lead', weirdness: '20%', styleInfluence: '70%', audioInfluence: '20%', songHook: '', customDetails: 'Keep it cute and polished.'
+      };
+
+      const main = buildMainPrompt(sample);
+      const video = buildVideoPrompt(sample);
+      const listing = buildListing(sample);
+      const caption = buildCaption(sample);
+      const suno = buildSunoPrompt(sample);
+      const lyrics = buildLyrics(sample);
+
+      console.assert(typeof main === 'string' && main.includes('hobo bag'), 'Main prompt should build and include bag type.');
+      console.assert(main.includes('Additional direction: Keep it cute and polished.'), 'Main prompt should append custom details once.');
+      console.assert((main.match(/Additional direction:/g) || []).length === 1, 'Main prompt should not duplicate Additional direction.');
+      console.assert(typeof video === 'string' && video.includes('Include the supporting phrase "Soul all day".'), 'Video prompt should include subquote sentence when present.');
+      console.assert(typeof listing === 'string' && listing.includes('70s Theme 3D Illusion Hobo Bag'), 'Listing should include title line.');
+      console.assert(typeof caption === 'string' && caption.includes('#RetroBag'), 'Caption should include hashtags.');
+      console.assert(typeof suno === 'string' && suno.includes('Style Influence 70%'), 'Suno prompt should include style influence setting.');
+      console.assert(typeof lyrics === 'string' && lyrics.includes('Stay Groovy'), 'Lyrics should include main quote.');
+      console.assert(getMainQuote({ quotePreset: 'Stay Groovy', quoteText: '' }) === 'Stay Groovy', 'Preset quote should be used when custom quote is empty.');
+      console.assert(getMainQuote({ quotePreset: 'Stay Groovy', quoteText: 'My Custom Quote' }) === 'My Custom Quote', 'Custom quote should override preset quote.');
+      console.assert(getMainQuote({ quotePreset: 'None', quoteText: '' }) === 'Stay Groovy', 'Fallback quote should be used when no quote is selected.');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fillDefaults();
+      generate();
+      runSanityChecks();
+
+      $('preset').addEventListener('change', (e) => applyPreset(e.target.value));
+      $('generateBtn').addEventListener('click', generate);
+      $('surpriseBtn').addEventListener('click', surpriseMe);
+      $('clearBtn').addEventListener('click', clearAll);
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy));
+      });
+    });
+  </script>
+</body>
+</html>
